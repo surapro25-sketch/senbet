@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "senbet",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-21",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/robots.txt", "/sitemap.xml", "/og-image.png", "/googleba7f61ba454e7933.html"]
+  },
+  "vars": {
+    "TELEGRAM_STORAGE_CHAT_ID": "-1004453283912"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "SENBET_DB",
+      "id": "3a5904c8a80e4322ab5ab2328f84e2cb"
+    }
+  ],
+  "triggers": {
+    "crons": ["0 3 * * *"]
+  },
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true, "head_sampling_rate": 0.1 }
+  }
+}
